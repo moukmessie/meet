@@ -249,6 +249,7 @@
       "room_creation_refused": "Sie dürfen keine Besprechung erstellen.",
       "room_creation_disabled": "Besprechungen können hier nicht erstellt werden. Bitte kehren Sie zum Portal zurück, um eine zu erstellen.",
       "access_level_loosening_refused": "Die Zugriffsebene einer Besprechung kann nur verschärft werden.",
+      "access_level_not_allowed": "Diese Zugriffsebene ist nicht verfügbar.",
       "refused": "Sie dürfen keine Besprechung erstellen.",
       "concurrent_rooms_limit": "Die maximale Anzahl gleichzeitiger Besprechungen Ihrer Organisation ist erreicht.",
       "unknown_organization": "Ihre Organisation wird vom Dienst nicht erkannt.",

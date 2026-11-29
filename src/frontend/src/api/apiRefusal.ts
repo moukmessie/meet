@@ -25,6 +25,7 @@ const KNOWN_CODES = [
   'room_creation_refused',
   'room_creation_disabled',
   'access_level_loosening_refused',
+  'access_level_not_allowed',
   'refused',
   'scheduled_meeting_not_started',
   'scheduled_meeting_not_opened',

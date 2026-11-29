@@ -68,10 +68,16 @@ export const RoomsTab = ({ id }: RoomsTabProps) => {
     return configuration.can_publish_sources
   }, [configData, configuration])
 
-  const accessLevel =
+  const allowedLevels = configData?.room_allowed_access_levels
+  const preferredLevel =
     user?.default_room_access_level ??
     configData?.resource?.default_access_level ??
     ApiAccessLevel.PUBLIC
+  // Same fallback as the backend: the strictest listed level (the last one).
+  const accessLevel =
+    !allowedLevels || allowedLevels.includes(preferredLevel)
+      ? preferredLevel
+      : allowedLevels[allowedLevels.length - 1]
 
   // Every change saves immediately; the optimistic onMutate above keeps the
   // cached user (and therefore `configuration`) in sync right away.
@@ -219,7 +225,9 @@ export const RoomsTab = ({ id }: RoomsTabProps) => {
             label: tAdmin('access.levels.restricted.label'),
             description: tAdmin('access.levels.restricted.description'),
           },
-        ]}
+        ].filter(
+          (item) => !allowedLevels || allowedLevels.includes(item.value)
+        )}
       />
     </TabPanel>
   )

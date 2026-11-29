@@ -82,8 +82,11 @@ from core.services.room_creation import RoomCreation
 from core.services.room_creation_check import ensure_room_creation_allowed
 from core.services.room_management import RoomManagement, RoomManagementException
 from core.services.room_policy import (
-    ensure_access_level_not_loosened,
+    allowed_access_levels,
+    ensure_access_level_allowed,
+    ensure_access_level_change_allowed,
     ensure_room_creation_enabled,
+    fallback_access_level,
 )
 from core.services.room_roles import (
     RoomRoleError,
@@ -406,11 +409,17 @@ class RoomViewSet(  # pylint: disable=too-many-public-methods
         ensure_room_creation_allowed(user)
         save_kwargs = {"organization_id": user.organization_id}
 
-        if (
-            "access_level" not in serializer.validated_data
-            and user.default_room_access_level not in (None, "")
-        ):
-            save_kwargs["access_level"] = user.default_room_access_level
+        requested_level = serializer.validated_data.get("access_level")
+        if requested_level is not None:
+            ensure_access_level_allowed(requested_level)
+        else:
+            default_level = (
+                user.default_room_access_level or settings.RESOURCE_DEFAULT_ACCESS_LEVEL
+            )
+            if user.default_room_access_level not in (None, ""):
+                save_kwargs["access_level"] = user.default_room_access_level
+            if allowed_access_levels() is not None:
+                save_kwargs["access_level"] = fallback_access_level(default_level)
 
         user_default_configuration = user.default_room_configuration
         if not serializer.validated_data.get(
@@ -454,7 +463,7 @@ class RoomViewSet(  # pylint: disable=too-many-public-methods
 
             new_access_level = serializer.validated_data.get("access_level")
             if new_access_level is not None:
-                ensure_access_level_not_loosened(old_access_level, new_access_level)
+                ensure_access_level_change_allowed(old_access_level, new_access_level)
 
             room = serializer.save()
 
