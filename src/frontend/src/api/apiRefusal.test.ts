@@ -103,6 +103,7 @@ const BACKEND_CODES = [
   'room_creation_refused',
   'room_creation_disabled',
   'access_level_loosening_refused',
+  'access_level_not_allowed',
   'entry_refused',
   'refused',
   'scheduled_meeting_not_started',

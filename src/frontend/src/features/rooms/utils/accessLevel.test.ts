@@ -24,6 +24,16 @@ describe('isAccessLevelAllowed', () => {
     expect(isAccessLevelAllowed(RESTRICTED, PUBLIC, true)).toBe(false)
   })
 
+  it('hides the unlisted levels but keeps the current one', () => {
+    const listed = [TRUSTED, RESTRICTED]
+    expect(isAccessLevelAllowed(TRUSTED, PUBLIC, false, listed)).toBe(false)
+    expect(isAccessLevelAllowed(undefined, PUBLIC, false, listed)).toBe(false)
+    expect(isAccessLevelAllowed(PUBLIC, PUBLIC, false, listed)).toBe(true)
+    expect(isAccessLevelAllowed(RESTRICTED, TRUSTED, false, listed)).toBe(true)
+    expect(isAccessLevelAllowed(RESTRICTED, TRUSTED, true, listed)).toBe(false)
+    expect(isAccessLevelAllowed(TRUSTED, PUBLIC, false, null)).toBe(true)
+  })
+
   it('offers everything while the current level is unknown', () => {
     expect(isAccessLevelAllowed(undefined, PUBLIC, true)).toBe(true)
   })

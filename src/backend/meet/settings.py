@@ -895,6 +895,11 @@ class Base(Configuration):
     ROOM_ACCESS_LEVEL_HARDEN_ONLY = values.BooleanValue(
         False, environ_name="ROOM_ACCESS_LEVEL_HARDEN_ONLY", environ_prefix=None
     )
+    # Access levels a room can be created with or changed to, comma separated
+    # (for example "trusted,restricted" to refuse "public"). Empty: all levels.
+    ROOM_ALLOWED_ACCESS_LEVELS = values.ListValue(
+        [], environ_name="ROOM_ALLOWED_ACCESS_LEVELS", environ_prefix=None
+    )
     ROOM_INACTIVITY_DELETION_DAYS = values.PositiveIntegerValue(
         None, environ_name="ROOM_INACTIVITY_DELETION_DAYS", environ_prefix=None
     )

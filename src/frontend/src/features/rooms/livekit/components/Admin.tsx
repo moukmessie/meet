@@ -231,7 +231,8 @@ export const Admin = () => {
             isAccessLevelAllowed(
               readOnlyData?.access_level,
               item.value,
-              config?.room_access_level_harden_only
+              config?.room_access_level_harden_only,
+              config?.room_allowed_access_levels
             )
           )}
         />

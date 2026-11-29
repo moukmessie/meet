@@ -30,8 +30,11 @@ from core.services.jwt_token import JwtTokenService
 from core.services.room_creation_check import ensure_room_creation_allowed
 from core.services.room_management import RoomManagement, RoomManagementException
 from core.services.room_policy import (
-    ensure_access_level_not_loosened,
+    allowed_access_levels,
+    ensure_access_level_allowed,
+    ensure_access_level_change_allowed,
     ensure_room_creation_enabled,
+    fallback_access_level,
 )
 from core.services.transit_code import TransitCodeService
 
@@ -289,7 +292,15 @@ class RoomViewSet(  # pylint: disable=too-many-ancestors
         """Set the current user as owner of the newly created room."""
         ensure_room_creation_enabled()
         ensure_room_creation_allowed(self.request.user)
-        room = serializer.save(organization_id=self.request.user.organization_id)
+        save_kwargs = {"organization_id": self.request.user.organization_id}
+        requested_level = serializer.validated_data.get("access_level")
+        if requested_level is not None:
+            ensure_access_level_allowed(requested_level)
+        elif allowed_access_levels() is not None:
+            save_kwargs["access_level"] = fallback_access_level(
+                settings.EXTERNAL_API_DEFAULT_ACCESS_LEVEL
+            )
+        room = serializer.save(**save_kwargs)
         self.audit_target = room
         models.ResourceAccess.objects.create(
             resource=room,
@@ -317,7 +328,7 @@ class RoomViewSet(  # pylint: disable=too-many-ancestors
 
             new_access_level = serializer.validated_data.get("access_level")
             if new_access_level is not None:
-                ensure_access_level_not_loosened(
+                ensure_access_level_change_allowed(
                     locked_room.access_level, new_access_level
                 )
 

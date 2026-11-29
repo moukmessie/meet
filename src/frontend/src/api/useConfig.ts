@@ -35,6 +35,7 @@ export interface ApiConfig {
   allow_unregistered_rooms?: boolean
   room_creation_api_enabled?: boolean
   room_access_level_harden_only?: boolean
+  room_allowed_access_levels?: ApiAccessLevel[] | null
   idle_disconnect_warning_delay?: number
   recording?: {
     is_enabled?: boolean

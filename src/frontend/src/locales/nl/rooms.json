@@ -249,6 +249,7 @@
       "room_creation_refused": "U mag geen vergadering aanmaken.",
       "room_creation_disabled": "Vergaderingen kunnen hier niet worden aangemaakt. Ga terug naar het portaal om er een aan te maken.",
       "access_level_loosening_refused": "Het toegangsniveau van een vergadering kan alleen strenger worden gemaakt.",
+      "access_level_not_allowed": "Dit toegangsniveau is niet beschikbaar.",
       "refused": "U mag geen vergadering aanmaken.",
       "concurrent_rooms_limit": "Het maximale aantal gelijktijdige vergaderingen van uw organisatie is bereikt.",
       "unknown_organization": "Uw organisatie wordt door de dienst niet herkend.",

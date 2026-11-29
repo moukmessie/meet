@@ -13,6 +13,7 @@ import { authUrl } from '@/features/auth/utils/authUrl'
 import { fetchRoom } from '@/features/rooms/api/fetchRoom'
 import { usePatchRoom } from '@/features/rooms/api/patchRoom'
 import { ApiAccessLevel } from '@/features/rooms/api/ApiRoom'
+import { isAccessLevelAllowed } from '@/features/rooms/utils/accessLevel'
 import { updatePublishSources } from '@/features/rooms/livekit/hooks/usePublishSourcesManager'
 import { isSubsetOf } from '@/features/rooms/utils/isSubsetOf'
 import { reportError } from '@/features/analytics/telemetry'
@@ -348,7 +349,14 @@ const SettingsPopup = () => {
                 label: tRooms('access.levels.restricted.label'),
                 description: tRooms('access.levels.restricted.description'),
               },
-            ]}
+            ].filter((item) =>
+              isAccessLevelAllowed(
+                room.access_level,
+                item.value,
+                configData?.room_access_level_harden_only,
+                configData?.room_allowed_access_levels
+              )
+            )}
           />
         </SectionBody>
       </div>

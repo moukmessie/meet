@@ -8,6 +8,7 @@ from rest_framework import views as drf_views
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
+from core.services.room_policy import listed_access_levels
 from core.utils import build_telephony_config
 
 
@@ -90,6 +91,7 @@ def get_frontend_configuration(request):
         "allow_unregistered_rooms": settings.ALLOW_UNREGISTERED_ROOMS,
         "room_creation_api_enabled": settings.ROOM_CREATION_API_ENABLED,
         "room_access_level_harden_only": settings.ROOM_ACCESS_LEVEL_HARDEN_ONLY,
+        "room_allowed_access_levels": listed_access_levels(),
         "authenticated_users_can_edit_display_name": (
             settings.AUTHENTICATED_PARTICIPANTS_CAN_EDIT_DISPLAY_NAME
         ),

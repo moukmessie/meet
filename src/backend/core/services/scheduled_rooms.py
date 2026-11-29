@@ -35,6 +35,7 @@ from core.services.room_creation_check import (
     RoomCreationRefused,
     ensure_room_creation_allowed,
 )
+from core.services.room_policy import is_access_level_allowed
 
 logger = logging.getLogger(__name__)
 
@@ -81,7 +82,7 @@ MAX_COHOSTS = 10
 
 
 def _access_level(value) -> str:
-    if value in ALLOWED_ACCESS_LEVELS:
+    if value in ALLOWED_ACCESS_LEVELS and is_access_level_allowed(value):
         return str(value)
     logger.warning("Scheduled meeting access level not usable: falling back")
     return FALLBACK_ACCESS_LEVEL
